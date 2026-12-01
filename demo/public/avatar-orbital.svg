@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <rect width="160" height="160" fill="#14181F"/>
+  <!-- Fine Crosshair Axes -->
+  <line x1="12" y1="80" x2="148" y2="80" stroke="#ECE5D6" stroke-opacity="0.18" stroke-width="1"/>
+  <line x1="80" y1="12" x2="80" y2="148" stroke="#ECE5D6" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- Concentric Orbital Rings -->
+  <circle cx="80" cy="80" r="60" stroke="#ECE5D6" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="80" cy="80" r="44" stroke="#D2A85E" stroke-width="2" stroke-dasharray="48 16"/>
+  <circle cx="80" cy="80" r="28" stroke="#ECE5D6" stroke-width="1.5"/>
+  <!-- Diagonal Mission Stripe Accents -->
+  <path d="M24 128H52" stroke="#4C5A68" stroke-width="4"/>
+  <path d="M52 128H80" stroke="#7A7F4E" stroke-width="4"/>
+  <path d="M80 128H108" stroke="#D2A85E" stroke-width="4"/>
+  <path d="M108 128H136" stroke="#A8432F" stroke-width="4"/>
+  <!-- Center Rhine-inspired Diamond Apex -->
+  <polygon points="80,62 98,80 80,98 62,80" fill="#D63A2C"/>
+  <polygon points="80,71 89,80 80,89 71,80" fill="#ECE5D6"/>
+  <!-- Orbital Nodes -->
+  <circle cx="124" cy="80" r="4" fill="#ECE5D6"/>
+  <circle cx="80" cy="36" r="4" fill="#D63A2C"/>
+</svg>

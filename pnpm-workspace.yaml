@@ -1,0 +1,7 @@
+packages:
+  - theme
+  - demo
+
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true

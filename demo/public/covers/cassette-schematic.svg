@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <rect width="1200" height="520" fill="#181C22"/>
+  <rect x="44" y="44" width="1112" height="432" stroke="#ECE5D6" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Top 4-Color Bar -->
+  <rect x="44" y="44" width="278" height="12" fill="#4C5A68"/>
+  <rect x="322" y="44" width="278" height="12" fill="#7A7F4E"/>
+  <rect x="600" y="44" width="278" height="12" fill="#D2A85E"/>
+  <rect x="878" y="44" width="278" height="12" fill="#A8432F"/>
+  <!-- Cassette Deck Blueprint -->
+  <rect x="120" y="128" width="960" height="230" fill="#0E1116" stroke="#ECE5D6" stroke-opacity="0.5" stroke-width="1.5"/>
+  <!-- Left Reel -->
+  <g transform="translate(320, 243)">
+    <circle r="76" stroke="#ECE5D6" stroke-width="2" stroke-dasharray="14 8"/>
+    <circle r="44" stroke="#D2A85E" stroke-width="2"/>
+    <circle r="14" fill="#D63A2C"/>
+  </g>
+  <!-- Right Reel -->
+  <g transform="translate(880, 243)">
+    <circle r="76" stroke="#ECE5D6" stroke-width="2" stroke-dasharray="14 8"/>
+    <circle r="44" stroke="#D2A85E" stroke-width="2"/>
+    <circle r="14" fill="#ECE5D6"/>
+  </g>
+  <!-- Equalizer Matrix -->
+  <g fill="#D63A2C">
+    <rect x="468" y="250" width="18" height="54"/>
+    <rect x="502" y="212" width="18" height="92" fill="#D2A85E"/>
+    <rect x="536" y="180" width="18" height="124"/>
+    <rect x="570" y="226" width="18" height="78" fill="#D2A85E"/>
+    <rect x="604" y="196" width="18" height="108"/>
+    <rect x="638" y="238" width="18" height="66" fill="#7A7F4E"/>
+    <rect x="672" y="188" width="18" height="116" fill="#D2A85E"/>
+    <rect x="706" y="246" width="18" height="58"/>
+  </g>
+  <text x="120" y="424" fill="#ECE5D6" font-family="monospace" font-size="22" letter-spacing="4">CASSETTE FUTURISM // TACTILE ANALOG HARDWARE</text>
+  <text x="900" y="424" fill="#D63A2C" font-family="monospace" font-size="18" letter-spacing="3">SIDE-A // 1976</text>
+</svg>

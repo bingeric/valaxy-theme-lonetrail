@@ -1,0 +1,11 @@
+{
+  "name": "valaxy-theme-lonetrail-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter valaxy-theme-lonetrail-demo dev",
+    "build": "pnpm --filter valaxy-theme-lonetrail-demo build",
+    "preview": "pnpm --filter valaxy-theme-lonetrail-demo preview"
+  },
+  "packageManager": "pnpm@11.21.0"
+}

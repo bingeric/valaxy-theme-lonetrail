@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <rect width="1200" height="520" fill="#14181F"/>
+  <!-- Drafting Grid -->
+  <g stroke="#ECE5D6" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 65H1200M0 130H1200M0 195H1200M0 260H1200M0 325H1200M0 390H1200M0 455H1200"/>
+    <path d="M100 0V520M200 0V520M300 0V520M400 0V520M500 0V520M600 0V520M700 0V520M800 0V520M900 0V520M1000 0V520M1100 0V520"/>
+  </g>
+  <!-- 4-Color Retro Mission Stripe -->
+  <rect x="0" y="0" width="300" height="10" fill="#4C5A68"/>
+  <rect x="300" y="0" width="300" height="10" fill="#7A7F4E"/>
+  <rect x="600" y="0" width="300" height="10" fill="#D2A85E"/>
+  <rect x="900" y="0" width="300" height="10" fill="#A8432F"/>
+  <!-- Concentric Orbital Rings -->
+  <g transform="translate(820, 260)">
+    <circle r="210" stroke="#ECE5D6" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle r="165" stroke="#ECE5D6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle r="118" stroke="#D2A85E" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="24 10"/>
+    <circle r="68" stroke="#D63A2C" stroke-width="2"/>
+    <circle r="12" fill="#D63A2C"/>
+    <line x1="-240" y1="0" x2="240" y2="0" stroke="#ECE5D6" stroke-opacity="0.22"/>
+    <line x1="0" y1="-230" x2="0" y2="230" stroke="#ECE5D6" stroke-opacity="0.22"/>
+    <circle cx="165" cy="0" r="6" fill="#ECE5D6"/>
+    <circle cx="0" cy="-118" r="5" fill="#D2A85E"/>
+  </g>
+  <!-- Left Editorial Paper Inset -->
+  <rect x="56" y="68" width="480" height="384" fill="#ECE5D6"/>
+  <rect x="56" y="388" width="480" height="64" fill="#111317"/>
+  <text x="86" y="120" fill="#D63A2C" font-family="monospace" font-size="14" letter-spacing="3">SPECIMEN PLATE // 01</text>
+  <text x="86" y="218" fill="#141414" font-family="sans-serif" font-weight="700" font-size="68" letter-spacing="-2">LONE TRAIL</text>
+  <text x="86" y="264" fill="#52575E" font-family="monospace" font-size="16" letter-spacing="2">ORBITAL DESIGN SYSTEM</text>
+  <rect x="86" y="294" width="120" height="8" fill="#4C5A68"/>
+  <rect x="206" y="294" width="100" height="8" fill="#7A7F4E"/>
+  <rect x="306" y="294" width="100" height="8" fill="#D2A85E"/>
+  <rect x="406" y="294" width="100" height="8" fill="#A8432F"/>
+  <text x="86" y="346" fill="#141414" font-family="monospace" font-size="13" letter-spacing="2">AD ASTRA // PER ASPERA</text>
+  <text x="86" y="426" fill="#ECE5D6" font-family="monospace" font-size="14" letter-spacing="2">ALT 408.0 KM · 38.89°N 77.03°W</text>
+</svg>

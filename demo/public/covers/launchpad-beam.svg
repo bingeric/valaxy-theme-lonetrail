@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <rect width="1200" height="520" fill="#ECE5D6"/>
+  <g stroke="#141414" stroke-opacity="0.1" stroke-width="1">
+    <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200"/>
+    <path d="M120 0V520M240 0V520M360 0V520M480 0V520M600 0V520M720 0V520M840 0V520M960 0V520M1080 0V520"/>
+  </g>
+  <!-- Bold Swiss Grid Blocks -->
+  <rect x="60" y="56" width="1080" height="4" fill="#141414"/>
+  <rect x="60" y="460" width="1080" height="4" fill="#141414"/>
+  <rect x="60" y="90" width="460" height="340" fill="#14181F"/>
+  <!-- Launchpad Amber Beam -->
+  <rect x="278" y="90" width="24" height="340" fill="#E89B3C" fill-opacity="0.22"/>
+  <rect x="287" y="90" width="6" height="340" fill="#D63A2C"/>
+  <circle cx="290" cy="240" r="95" stroke="#ECE5D6" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="290" cy="240" r="52" stroke="#E89B3C" stroke-width="2" stroke-dasharray="10 6"/>
+  <!-- Right Swiss Specimen Typography -->
+  <text x="568" y="138" fill="#D63A2C" font-family="monospace" font-size="16" letter-spacing="3">NASA MANUAL // 1976 ARCHIVE</text>
+  <text x="568" y="232" fill="#141414" font-family="sans-serif" font-weight="700" font-size="78" letter-spacing="-3">SWISS GRID</text>
+  <text x="568" y="294" fill="#141414" font-family="sans-serif" font-weight="700" font-size="44" letter-spacing="-1">&amp; SPACE AGE TYPE</text>
+  <line x1="568" y1="330" x2="1140" y2="330" stroke="#141414" stroke-width="2"/>
+  <rect x="568" y="356" width="572" height="14" fill="#4C5A68"/>
+  <rect x="711" y="356" width="429" height="14" fill="#7A7F4E"/>
+  <rect x="854" y="356" width="286" height="14" fill="#D2A85E"/>
+  <rect x="997" y="356" width="143" height="14" fill="#A8432F"/>
+  <text x="568" y="418" fill="#52575E" font-family="monospace" font-size="15" letter-spacing="2">NEO-GROTESQUE · GEOMETRIC SANS · MONOSPACE TELEMETRY</text>
+</svg>

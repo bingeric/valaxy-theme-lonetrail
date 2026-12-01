@@ -1,0 +1,14 @@
+{
+  "name": "valaxy-theme-lonetrail-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "valaxy --open false",
+    "build": "valaxy build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "valaxy": "latest",
+    "valaxy-theme-lonetrail": "workspace:*"
+  }
+}

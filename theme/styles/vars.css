@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Valaxy Theme Lone Trail — Design Tokens
+   Synthesized from Arknights: Lone Trail (孤星) & 1976 NASA Graphics Manual
+   ========================================================================== */
+
+:root {
+  /* Typography Stacks (Bundled @fontsource Latin + High-legibility CJK) */
+  --lt-font-display: 'Jost', 'Archivo', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --lt-font-sans: 'Archivo', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --lt-font-mono: 'Space Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Signature 4-Color Retro Mission Stripe (Video 3 & 4) */
+  --lt-stripe-1: #4c5a68; /* Slate Blue-Gray */
+  --lt-stripe-2: #7a7f4e; /* Olive Green */
+  --lt-stripe-3: #d2a85e; /* Ochre Gold */
+  --lt-stripe-4: #a8432f; /* Terracotta Rust */
+
+  /* Archival Daylight Mode (Default — NASA Manual Warm Ivory + Dark Console) */
+  --lt-bg-canvas: #ece5d6;
+  --lt-bg-paper: #f6f2e7;
+  --lt-bg-paper-alt: #e3dbc9;
+  --lt-bg-console: #171b21;
+  --lt-bg-console-elevated: #202630;
+
+  --lt-text-primary: #141414;
+  --lt-text-secondary: #373c44;
+  --lt-text-muted: #5b616b;
+  --lt-text-on-console: #ece5d6;
+  --lt-text-on-console-muted: #9aa2ae;
+
+  --lt-specimen-bg: #111317;
+  --lt-specimen-text: #ece5d6;
+  --lt-specimen-muted: #939ba7;
+  --lt-specimen-border: rgba(236, 229, 214, 0.22);
+
+  --lt-border-hairline: rgba(20, 20, 20, 0.18);
+  --lt-border-strong: rgba(20, 20, 20, 0.78);
+  --lt-border-console: rgba(236, 229, 214, 0.22);
+
+  --lt-accent-vermilion: #d63a2c;
+  --lt-accent-vermilion-soft: rgba(214, 58, 44, 0.12);
+  --lt-accent-amber: #c7933e;
+  --lt-accent-teal: #4c6470;
+
+  --lt-grid-minor: rgba(20, 20, 20, 0.055);
+  --lt-grid-major: rgba(20, 20, 20, 0.12);
+  --lt-orbital-stroke: rgba(20, 20, 20, 0.14);
+  --lt-watermark: rgba(20, 20, 20, 0.06);
+  --lt-hazard-a: #141414;
+  --lt-hazard-b: transparent;
+
+  --lt-ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+  --lt-header-h: 64px;
+  --lt-max-w: 1240px;
+
+  color-scheme: light;
+}
+
+html.dark {
+  /* Midnight Launchpad Mode (Deep Space Charcoal + Orbital Amber/Vermilion HUD) */
+  --lt-bg-canvas: #0e1116;
+  --lt-bg-paper: #151a22;
+  --lt-bg-paper-alt: #1b222c;
+  --lt-bg-console: #1b222d;
+  --lt-bg-console-elevated: #232c3a;
+
+  --lt-text-primary: #ece5d6;
+  --lt-text-secondary: #cfc7b4;
+  --lt-text-muted: #8b94a3;
+  --lt-text-on-console: #ece5d6;
+  --lt-text-on-console-muted: #8f99a8;
+
+  --lt-specimen-bg: #080a0e;
+  --lt-specimen-text: #ece5d6;
+  --lt-specimen-muted: #858e9c;
+  --lt-specimen-border: rgba(236, 229, 214, 0.18);
+
+  --lt-border-hairline: rgba(236, 229, 214, 0.16);
+  --lt-border-strong: rgba(236, 229, 214, 0.62);
+  --lt-border-console: rgba(236, 229, 214, 0.24);
+
+  --lt-accent-vermilion: #e85138;
+  --lt-accent-vermilion-soft: rgba(232, 81, 56, 0.18);
+  --lt-accent-amber: #e89b3c;
+  --lt-accent-teal: #628394;
+
+  --lt-grid-minor: rgba(236, 229, 214, 0.045);
+  --lt-grid-major: rgba(236, 229, 214, 0.1);
+  --lt-orbital-stroke: rgba(236, 229, 214, 0.13);
+  --lt-watermark: rgba(236, 229, 214, 0.055);
+  --lt-hazard-a: rgba(236, 229, 214, 0.72);
+  --lt-hazard-b: transparent;
+
+  color-scheme: dark;
+}

@@ -1,0 +1,51 @@
+{
+  "name": "valaxy-theme-lonetrail",
+  "version": "0.1.0",
+  "description": "An Arknights Lone Trail (孤星) & NASA-punk inspired cassette-futurism theme for Valaxy.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "valaxy",
+    "valaxy-theme",
+    "arknights",
+    "lone-trail",
+    "nasa-punk",
+    "cassette-futurism"
+  ],
+  "main": "./node/index.ts",
+  "module": "./node/index.ts",
+  "types": "./types/index.ts",
+  "exports": {
+    ".": "./node/index.ts",
+    "./client": "./client/index.ts",
+    "./types": "./types/index.ts",
+    "./styles/*": "./styles/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "App.vue",
+    "client",
+    "components",
+    "composables",
+    "layouts",
+    "node",
+    "styles",
+    "types",
+    "index.ts",
+    "valaxy.config.ts",
+    "unocss.config.ts",
+    "README.md"
+  ],
+  "dependencies": {
+    "@fontsource/archivo": "^5.2.0",
+    "@fontsource/jost": "^5.2.0",
+    "@fontsource/space-mono": "^5.2.0",
+    "sass-embedded": "^1.86.0"
+  },
+  "peerDependencies": {
+    "valaxy": ">=0.20.0"
+  },
+  "devDependencies": {
+    "valaxy": "latest"
+  }
+}
