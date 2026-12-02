@@ -83,6 +83,7 @@ function startPlayback() {
     htmlAudio.loop = true
     htmlAudio.volume = isMuted.value ? 0 : 0.55
     htmlAudio.play().catch(() => {
+      stopAllAudio()
       isPlaying.value = false
     })
   }

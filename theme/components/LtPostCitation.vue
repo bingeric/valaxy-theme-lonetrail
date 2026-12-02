@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useFrontmatter, useSiteConfig } from 'valaxy'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLoneTrailConfig } from '../composables'
 
@@ -14,10 +14,19 @@ const config = useLoneTrailConfig()
 const route = useRoute()
 
 const copied = ref(false)
+const clientHref = ref('')
+
+function syncClientHref() {
+  if (typeof window !== 'undefined' && window.location?.href)
+    clientHref.value = window.location.href.split('#')[0]
+}
+
+onMounted(syncClientHref)
+watch(() => route.path, syncClientHref)
 
 const permalink = computed(() => {
-  if (typeof window !== 'undefined' && window.location?.href)
-    return window.location.href.split('#')[0]
+  if (clientHref.value)
+    return clientHref.value
   const base = (siteConfig.value.url || 'https://lonetrail.example.com').replace(/\/$/, '')
   return `${base}${route.path}`
 })

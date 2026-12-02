@@ -14,21 +14,27 @@ let curX = 0
 let curY = 0
 let rafId = 0
 
+function tickParallax() {
+  curX += (targetX - curX) * 0.08
+  curY += (targetY - curY) * 0.08
+  parallaxX.value = Number(curX.toFixed(2))
+  parallaxY.value = Number(curY.toFixed(2))
+
+  if (Math.abs(targetX - curX) > 0.04 || Math.abs(targetY - curY) > 0.04) {
+    rafId = window.requestAnimationFrame(tickParallax)
+  }
+  else {
+    rafId = 0
+  }
+}
+
 function onMouseMove(e: MouseEvent) {
   const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2
   const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2
   targetX = -nx * 10
   targetY = -ny * 10
-}
-
-function tickParallax() {
-  curX += (targetX - curX) * 0.08
-  curY += (targetY - curY) * 0.08
-  if (Math.abs(curX - parallaxX.value) > 0.05 || Math.abs(curY - parallaxY.value) > 0.05) {
-    parallaxX.value = Number(curX.toFixed(2))
-    parallaxY.value = Number(curY.toFixed(2))
-  }
-  rafId = window.requestAnimationFrame(tickParallax)
+  if (!rafId)
+    rafId = window.requestAnimationFrame(tickParallax)
 }
 
 onMounted(() => {
@@ -37,7 +43,6 @@ onMounted(() => {
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
     return
   window.addEventListener('mousemove', onMouseMove, { passive: true })
-  rafId = window.requestAnimationFrame(tickParallax)
 })
 
 onUnmounted(() => {

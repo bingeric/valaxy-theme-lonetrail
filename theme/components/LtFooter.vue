@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSiteConfig } from 'valaxy'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useLoneTrailConfig } from '../composables'
 
 const siteConfig = useSiteConfig()
@@ -14,15 +14,17 @@ const yearSpan = computed(() => {
   return `${since}–${currentYear}`
 })
 
-const uptimeDays = computed(() => {
+const uptimeDays = ref<string | null>(null)
+
+onMounted(() => {
   const raw = config.value.footer.launchDate
   if (!raw)
-    return null
+    return
   const start = new Date(raw)
   if (Number.isNaN(start.getTime()))
-    return null
+    return
   const diff = Math.max(1, Math.floor((Date.now() - start.getTime()) / 86_400_000) + 1)
-  return String(diff).padStart(3, '0')
+  uptimeDays.value = String(diff).padStart(3, '0')
 })
 </script>
 

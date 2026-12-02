@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useOutline } from 'valaxy'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useScrollTelemetry } from '../composables'
 
 const { headers } = useOutline()
@@ -8,11 +8,24 @@ const { scrollProgress } = useScrollTelemetry()
 const activeId = ref('')
 const listRef = ref<HTMLElement | null>(null)
 
-watch(activeId, (id) => {
+watch(activeId, async (id) => {
   if (!id || !listRef.value)
     return
-  const activeEl = listRef.value.querySelector('.lt-toc__item.is-active') as HTMLElement | null
-  activeEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  await nextTick()
+  const container = listRef.value
+  if (!container || container.scrollHeight <= container.clientHeight)
+    return
+  const activeEl = container.querySelector('.lt-toc__item.is-active') as HTMLElement | null
+  if (!activeEl)
+    return
+  const itemTop = activeEl.offsetTop
+  const itemBottom = itemTop + activeEl.offsetHeight
+  if (itemTop < container.scrollTop) {
+    container.scrollTo({ top: Math.max(0, itemTop - 12), behavior: 'smooth' })
+  }
+  else if (itemBottom > container.scrollTop + container.clientHeight) {
+    container.scrollTo({ top: itemBottom - container.clientHeight + 12, behavior: 'smooth' })
+  }
 })
 
 const flatHeaders = computed(() => {
@@ -50,6 +63,11 @@ function syncActiveHeading() {
   }
   activeId.value = current
 }
+
+watch(flatHeaders, async () => {
+  await nextTick()
+  syncActiveHeading()
+})
 
 onMounted(() => {
   syncActiveHeading()

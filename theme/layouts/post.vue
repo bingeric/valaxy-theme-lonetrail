@@ -51,7 +51,24 @@ function openCoverLightbox() {
 
 function handleProseClick(e: MouseEvent) {
   const target = e.target as HTMLElement | null
-  if (!target || target.tagName !== 'IMG' || !proseRef.value)
+  if (!target || !proseRef.value)
+    return
+
+  // Handle terminal code-block COPY button reliably
+  const copyBtn = target.closest('button.copy') as HTMLButtonElement | null
+  if (copyBtn) {
+    const codeEl = copyBtn.parentElement?.querySelector('pre code')
+    const text = codeEl?.textContent || ''
+    if (text && navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.classList.add('copied')
+        window.setTimeout(() => copyBtn.classList.remove('copied'), 1800)
+      }).catch(() => {})
+    }
+    return
+  }
+
+  if (target.tagName !== 'IMG')
     return
   const imgs = Array.from(proseRef.value.querySelectorAll('img'))
   const clickedIndex = imgs.indexOf(target as HTMLImageElement)
@@ -121,7 +138,13 @@ function enhanceFigureCaptions() {
 
     const parent = img.parentElement
     if (parent) {
-      parent.insertBefore(figure, img)
+      // Avoid invalid <p><figure>...</figure></p> nesting when Markdown wraps standalone images in <p>
+      if (parent.tagName === 'P' && parent.childNodes.length === 1 && parent.parentElement) {
+        parent.parentElement.replaceChild(figure, parent)
+      }
+      else {
+        parent.insertBefore(figure, img)
+      }
       figure.appendChild(img)
       figure.appendChild(caption)
     }
@@ -132,22 +155,6 @@ onMounted(() => {
   computeReadingStats()
   observeHeadingStrikes()
   enhanceFigureCaptions()
-  // Ensure code copy buttons have reliable clipboard fallback
-  if (proseRef.value) {
-    proseRef.value.addEventListener('click', (evt) => {
-      const btn = (evt.target as HTMLElement | null)?.closest('button.copy') as HTMLButtonElement | null
-      if (!btn)
-        return
-      const codeEl = btn.parentElement?.querySelector('pre code')
-      const text = codeEl?.textContent || ''
-      if (text && navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
-          btn.classList.add('copied')
-          window.setTimeout(() => btn.classList.remove('copied'), 1800)
-        }).catch(() => {})
-      }
-    })
-  }
 })
 
 onUnmounted(() => {

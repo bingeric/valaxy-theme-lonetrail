@@ -18,8 +18,10 @@ const sectorCode = ref('LAUNCH // 00')
 let progressRaf = 0
 let phaseTimer: number | undefined
 let exitTimer: number | undefined
+let failsafeTimer: number | undefined
 let removeBefore: (() => void) | null = null
 let removeAfter: (() => void) | null = null
+let removeError: (() => void) | null = null
 let pendingResolve: (() => void) | null = null
 
 const isVisible = computed(() => phase.value !== 'idle')
@@ -138,7 +140,19 @@ function clearAllTimers() {
     window.clearTimeout(phaseTimer)
   if (exitTimer)
     window.clearTimeout(exitTimer)
+  if (failsafeTimer)
+    window.clearTimeout(failsafeTimer)
   progressRaf = 0
+}
+
+function forceResetCurtain() {
+  clearAllTimers()
+  if (pendingResolve) {
+    pendingResolve()
+    pendingResolve = null
+  }
+  phase.value = 'idle'
+  progress.value = 0
 }
 
 function runProgressRamp(from: number, to: number, durationMs: number) {
@@ -224,6 +238,12 @@ onMounted(() => {
     progress.value = 0
     phase.value = 'closing'
 
+    // Safety failsafe so a failed chunk or aborted route can never trap the curtain on screen
+    failsafeTimer = window.setTimeout(() => {
+      if (phase.value !== 'idle')
+        forceResetCurtain()
+    }, 4500)
+
     // Close split bay doors smoothly before swapping the underlying route
     return new Promise<boolean>((resolve) => {
       const done = () => {
@@ -247,21 +267,23 @@ onMounted(() => {
     phaseTimer = window.setTimeout(() => {
       phase.value = 'opening'
       exitTimer = window.setTimeout(() => {
+        clearAllTimers()
         phase.value = 'idle'
         progress.value = 0
       }, t.doorOpen + 20)
     }, t.routeHold)
   })
+
+  removeError = router.onError(() => {
+    forceResetCurtain()
+  })
 })
 
 onUnmounted(() => {
-  clearAllTimers()
-  if (pendingResolve) {
-    pendingResolve()
-    pendingResolve = null
-  }
+  forceResetCurtain()
   removeBefore?.()
   removeAfter?.()
+  removeError?.()
 })
 </script>
 
