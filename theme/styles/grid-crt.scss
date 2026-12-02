@@ -130,24 +130,23 @@ html.dark .lt-paper-grain {
   animation: lt-stripe-draw 460ms var(--lt-ease-mech) both;
 }
 
-/* TransitionGroup Smooth List Filter Reorder */
-.lt-list-enter-active,
-.lt-list-leave-active {
-  transition: opacity 220ms var(--lt-ease-mech), transform 220ms var(--lt-ease-mech);
+/* Unified Filter Switch Transition (Zero Grid Column Jumping) */
+.lt-filter-swap-enter-active {
+  transition: opacity 200ms var(--lt-ease-mech), transform 220ms var(--lt-ease-mech);
 }
 
-.lt-list-enter-from {
+.lt-filter-swap-leave-active {
+  transition: opacity 120ms var(--lt-ease-mech), transform 120ms var(--lt-ease-mech);
+}
+
+.lt-filter-swap-enter-from {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translate3d(0, 10px, 0);
 }
 
-.lt-list-leave-to {
+.lt-filter-swap-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
-}
-
-.lt-list-move {
-  transition: transform 260ms var(--lt-ease-mech);
+  transform: translate3d(0, -6px, 0);
 }
 
 /* Day <-> Night Geometric Aerospace Shutter View Transition */

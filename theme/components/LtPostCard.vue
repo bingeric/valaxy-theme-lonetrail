@@ -332,7 +332,7 @@ const coverSrc = computed(() => (props.post as Record<string, any>).cover as str
 }
 
 .lt-post-card__read-cue {
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center;
   gap: 0.32rem;
   color: var(--lt-accent-amber);

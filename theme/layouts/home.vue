@@ -56,6 +56,8 @@ const regularPosts = computed(() => (curPage.value === 1 && !activeSector.value 
       <div v-if="sectors.length > 1" class="lt-sector-filter" role="tablist" aria-label="Filter logs by sector">
         <button
           type="button"
+          role="tab"
+          :aria-selected="!activeSector"
           class="lt-sector-tab"
           :class="{ 'is-active': !activeSector }"
           @click="activeSector = ''"
@@ -68,6 +70,8 @@ const regularPosts = computed(() => (curPage.value === 1 && !activeSector.value 
           v-for="[name, count] in sectors"
           :key="name"
           type="button"
+          role="tab"
+          :aria-selected="activeSector === name"
           class="lt-sector-tab"
           :class="{ 'is-active': activeSector === name }"
           @click="activeSector = activeSector === name ? '' : name"
@@ -77,39 +81,40 @@ const regularPosts = computed(() => (curPage.value === 1 && !activeSector.value 
         </button>
       </div>
 
-      <div v-if="!filteredPosts.length" class="lt-paper-panel lt-empty-logs">
-        <span>NO ARCHIVED LOGS DETECTED // 暂无已发布文章</span>
-      </div>
+      <Transition name="lt-filter-swap" mode="out-in">
+        <div :key="`${activeSector || 'all'}-${curPage}`" class="lt-logs-stage">
+          <div v-if="!filteredPosts.length" class="lt-paper-panel lt-empty-logs">
+            <span>NO ARCHIVED LOGS DETECTED // 暂无已发布文章</span>
+          </div>
 
-      <template v-else>
-        <!-- First / Featured Post rendered as wide high-contrast dark Telemetry panel -->
-        <div v-if="featuredPost" class="lt-featured-wrap lt-stagger" style="--lt-stagger-index: 2">
-          <LtPostCard :post="featuredPost" variant="telemetry" />
+          <template v-else>
+            <!-- First / Featured Post rendered as wide high-contrast dark Telemetry panel -->
+            <div v-if="featuredPost" class="lt-featured-wrap">
+              <LtPostCard :post="featuredPost" variant="telemetry" />
+            </div>
+
+            <!-- Remaining Posts rendered as crisp warm-ivory Archival Specimen Cards -->
+            <div
+              v-if="regularPosts.length"
+              class="lt-posts-grid"
+              :class="{ 'is-single': regularPosts.length === 1 }"
+            >
+              <LtPostCard
+                v-for="post in regularPosts"
+                :key="post.path"
+                :post="post"
+                variant="archival"
+              />
+            </div>
+
+            <LtPagination
+              :cur-page="curPage"
+              :total-pages="totalPages"
+              @change="curPage = $event"
+            />
+          </template>
         </div>
-
-        <!-- Remaining Posts rendered as crisp warm-ivory Archival Specimen Cards -->
-        <TransitionGroup
-          v-if="regularPosts.length"
-          name="lt-list"
-          tag="div"
-          class="lt-posts-grid"
-        >
-          <LtPostCard
-            v-for="(post, idx) in regularPosts"
-            :key="post.path"
-            :post="post"
-            variant="archival"
-            class="lt-stagger"
-            :style="{ '--lt-stagger-index': Math.min(idx + 3, 8) }"
-          />
-        </TransitionGroup>
-
-        <LtPagination
-          :cur-page="curPage"
-          :total-pages="totalPages"
-          @change="curPage = $event"
-        />
-      </template>
+      </Transition>
 
       <!-- Render optional markdown content in index.md if provided -->
       <div class="lt-home-extra">
@@ -176,6 +181,10 @@ const regularPosts = computed(() => (curPage.value === 1 && !activeSector.value 
 @media (min-width: 768px) {
   .lt-posts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lt-posts-grid.is-single {
+    grid-template-columns: 1fr;
   }
 }
 

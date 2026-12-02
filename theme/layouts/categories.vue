@@ -70,14 +70,20 @@ const filteredPosts = computed(() => {
         :sublabel="`${filteredPosts.length} 篇文献`"
       />
 
-      <TransitionGroup name="lt-list" tag="div" class="lt-posts-grid">
-        <LtPostCard
-          v-for="post in filteredPosts"
-          :key="post.path"
-          :post="post"
-          variant="archival"
-        />
-      </TransitionGroup>
+      <Transition name="lt-filter-swap" mode="out-in">
+        <div
+          :key="activeSector || 'all'"
+          class="lt-posts-grid"
+          :class="{ 'is-single': filteredPosts.length === 1 }"
+        >
+          <LtPostCard
+            v-for="post in filteredPosts"
+            :key="post.path"
+            :post="post"
+            variant="archival"
+          />
+        </div>
+      </Transition>
     </div>
   </LtLayoutShell>
 </template>
@@ -172,6 +178,10 @@ const filteredPosts = computed(() => {
 @media (min-width: 768px) {
   .lt-posts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lt-posts-grid.is-single {
+    grid-template-columns: 1fr;
   }
 }
 </style>
