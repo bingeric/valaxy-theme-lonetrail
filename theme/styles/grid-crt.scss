@@ -149,11 +149,22 @@ html.dark .lt-paper-grain {
   transform: translate3d(0, -6px, 0);
 }
 
+/* Freeze element CSS transitions while View Transition captures clean snapshots */
+html.lt-theme-switching *,
+html.lt-theme-switching *::before,
+html.lt-theme-switching *::after {
+  transition: none !important;
+}
+
 /* Day <-> Night Geometric Aerospace Shutter View Transition */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
 }
 
 ::view-transition-new(root) {

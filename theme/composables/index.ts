@@ -1,6 +1,6 @@
 import type { Post } from 'valaxy'
 import { useSiteStore, useThemeConfig } from 'valaxy'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { defaultThemeConfig } from '../node'
 import type { ThemeConfig } from '../types'
 
@@ -117,9 +117,10 @@ export function useModeAndCrt() {
   }
 
   function toggleDark() {
+    const goingDark = !isDark.value
     const commit = () => {
-      isDark.value = !isDark.value
-      persistColorMode(isDark.value)
+      isDark.value = goingDark
+      persistColorMode(goingDark)
       applyDomClasses()
     }
 
@@ -133,27 +134,44 @@ export function useModeAndCrt() {
       return
     }
 
+    const html = document.documentElement
+    // Disable CSS color transitions during snapshot capture so ::view-transition-new(root)
+    // freezes 100% final target colors instead of muddy mid-transition frames.
+    html.classList.add('lt-theme-switching')
+
     const transition = (document as unknown as {
-      startViewTransition: (cb: () => void) => { ready: Promise<void> }
-    }).startViewTransition(() => {
+      startViewTransition: (cb: () => Promise<void> | void) => {
+        ready: Promise<void>
+        finished: Promise<void>
+      }
+    }).startViewTransition(async () => {
       commit()
+      await nextTick()
+      // Force style flush before the browser captures the new root snapshot
+      void html.offsetHeight
     })
 
     transition.ready.then(() => {
-      document.documentElement.animate(
+      const clipPath = goingDark
+        ? ['inset(0 100% 0 0)', 'inset(0 0 0 0)']
+        : ['inset(0 0 0 100%)', 'inset(0 0 0 0)']
+
+      html.animate(
+        { clipPath },
         {
-          clipPath: [
-            'inset(0 100% 0 0)',
-            'inset(0 0 0 0)',
-          ],
-        },
-        {
-          duration: 320,
+          duration: 460,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards',
           pseudoElement: '::view-transition-new(root)',
         },
       )
     }).catch(() => {})
+
+    transition.finished.finally(() => {
+      html.classList.remove('lt-theme-switching')
+    }).catch(() => {
+      html.classList.remove('lt-theme-switching')
+    })
   }
 
   function setDark(val: boolean) {
