@@ -4,6 +4,15 @@
   "description": "An Arknights Lone Trail (孤星) & NASA-punk inspired cassette-futurism theme for Valaxy.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/bingeric/valaxy-theme-lonetrail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bingeric/valaxy-theme-lonetrail.git",
+    "directory": "theme"
+  },
+  "bugs": {
+    "url": "https://github.com/bingeric/valaxy-theme-lonetrail/issues"
+  },
   "keywords": [
     "valaxy",
     "valaxy-theme",

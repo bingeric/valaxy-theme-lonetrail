@@ -27,8 +27,8 @@ watch(() => route.path, syncClientHref)
 const permalink = computed(() => {
   if (clientHref.value)
     return clientHref.value
-  const base = (siteConfig.value.url || 'https://lonetrail.example.com').replace(/\/$/, '')
-  return `${base}${route.path}`
+  const base = (siteConfig.value.url || '').replace(/\/$/, '')
+  return base ? `${base}${route.path}` : route.path
 })
 
 function copyPermalink() {
